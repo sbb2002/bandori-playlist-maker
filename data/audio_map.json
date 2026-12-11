@@ -7262,6 +7262,38 @@
             "x": 6.78,
             "y": -35.39,
             "bpm": 152.0
+        },
+        {
+            "band": "millsage",
+            "song": "反照は背理",
+            "url": "https://youtu.be/VDGAwKyxHbw",
+            "x": -18.33,
+            "y": -5.93,
+            "bpm": 136.0
+        },
+        {
+            "band": "mygo",
+            "song": "叶有灯",
+            "url": "https://youtu.be/0LL1yG_n6bk",
+            "x": -28.59,
+            "y": 38.54,
+            "bpm": 152.0
+        },
+        {
+            "band": "millsage",
+            "song": "ドラマツルギー (Cover)",
+            "url": "https://youtu.be/MOigjrYtN8s",
+            "x": -12.53,
+            "y": -28.81,
+            "bpm": 152.0
+        },
+        {
+            "band": "millsage",
+            "song": "「ドラマツルギー」Covered by millsage (Cover)",
+            "url": "https://youtu.be/k6DqehuKFu0",
+            "x": -13.05,
+            "y": -29.38,
+            "bpm": 152.0
         }
     ],
     "centroids": [
@@ -7291,9 +7323,9 @@
         },
         {
             "band": "millsage",
-            "n": 11,
-            "x": -22.49,
-            "y": 26.53
+            "n": 14,
+            "x": -20.81,
+            "y": 16.27
         },
         {
             "band": "morfonica",
@@ -7309,9 +7341,9 @@
         },
         {
             "band": "mygo",
-            "n": 65,
-            "x": -0.82,
-            "y": 16.09
+            "n": 66,
+            "x": -1.24,
+            "y": 16.43
         },
         {
             "band": "pastel_palettes",
@@ -7349,7 +7381,7 @@
         "y_feature": "mode",
         "x_r": -0.81,
         "y_r": 0.51,
-        "n": 806,
+        "n": 810,
         "x_shift": 0.0,
         "y_shift": 10.0,
         "loo_acc": 0.133,
