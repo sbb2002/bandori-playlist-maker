@@ -42,6 +42,39 @@ from video_id import extract_video_id  # noqa: E402
 
 DROPPED_DUPLICATE_IDXS = {p["drop"] for p in _CONFIRMED_DUPLICATE_UPLOADS.values()}
 
+# 형제 songs_full에는 있지만 master에 의도적으로 넣지 않는 영상(사용자 확정, 2026-12-12).
+# shortcut: 형제 쪽 URL이 바뀌면 이 목록도 갱신해야 함(형제 레포는 현재 수정 안 함).
+EXCLUDED_SORTER_VIDEO_IDS = {
+    # roselia 이스터에그 25곡: 형제=옛 싱글판, master=앨범판(형제 idx 639~701)
+    "03iVXFZ8jrs",
+    "MmnU-s1TdsI",
+    "KjgjeK-ppd0",
+    "4jyT00Gn2Ec",
+    "DZNOUNsvWps",
+    "P2BT98BC1N8",
+    "ZqdMPCDsCeE",
+    "MHXRfiufs2o",
+    "59kPRviWjAo",
+    "C3vzihABDZQ",
+    "Izq3AAix1Os",
+    "Xrx-qzgzhek",
+    "Kohn9PRanoY",
+    "Qa7n53DmlHg",
+    "OpSimLr7ouc",
+    "8Cygbjd1h8Y",
+    "qKYf5ozmgsE",
+    "68Gwwqp1DK4",
+    "LAPLzxHzaHY",
+    "uXgEOq0544w",
+    "GyZ4UFCbWZo",
+    "-yVtSiKoc1c",
+    "h4cEEXCPO8M",
+    "LKvJhHQN4Y8",
+    "2zRyFvvZa-g",
+    # millsage ドラマツルギー 음원판(형제 idx 808) — 뮤비판(808→master 1286)만 유지
+    "MOigjrYtN8s",
+}
+
 DEFAULT_SORTER_REPO = REPO_ROOT.parent / "bandori-song-sorter"
 SORTER_SONGS_FULL = "src/content/cluster/songs_full.csv"
 SORTER_AUDIO_MAP = "src/content/cluster/audio_map.json"
@@ -101,7 +134,7 @@ def detect_new(sorter_rows: list[dict], master_rows: list[dict]) -> list[dict]:
         if idx in DROPPED_DUPLICATE_IDXS:
             continue
         vid = extract_video_id(r["url"])
-        if vid in known:
+        if vid in known or vid in EXCLUDED_SORTER_VIDEO_IDS:
             continue
         out.append({"idx": idx, "band": r["band"], "song": r["song"],
                     "url": r["url"], "video_id": vid})

@@ -40,6 +40,12 @@ class DetectNewTest(unittest.TestCase):
         got = sources.detect_new(sorter, [])
         self.assertEqual(got, [])
 
+    def test_excluded_sorter_video_ids_skipped(self):
+        # 사용자 확정 제외 영상(roselia 이스터에그 등)은 master에 없어도 후보가 아니다.
+        vid = next(iter(sources.EXCLUDED_SORTER_VIDEO_IDS))
+        sorter = [_sorter_row(639, "roselia", "egg", vid)]
+        self.assertEqual(sources.detect_new(sorter, []), [])
+
     def test_idempotent_when_all_known(self):
         vid = "EEEEEEEEEEE"
         sorter = [_sorter_row(660, "mygo", "신곡", vid)]
